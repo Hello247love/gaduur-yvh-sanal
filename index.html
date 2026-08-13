@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Надтай гадуур явах уу нойрныхоо өрөнд?</title>
+  <style>
+    :root {
+      --bg-color: #ffeef2;
+      --primary-color: #ff6b81;
+      --card-bg: #ffffff;
+      --text-color: #4a4a4a;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--bg-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-color);
+    }
+
+    .container {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(255, 107, 129, 0.2);
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    h1 {
+      color: var(--primary-color);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    /* Бамбаруушны анимейшн хэсэг */
+    .bear-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 15px auto;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    .bear-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .flower {
+      transform-origin: bottom center;
+      animation: sway 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Форм хэсэг */
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #555;
+      font-size: 14px;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ffd3dc;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s;
+      background-color: #fff;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    input[type="date"]:focus,
+    input[type="time"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary-color);
+    }
+
+    /* Товчлууруудын зэрэгцээ байрлал */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+      flex: 1;
+    }
+
+    .btn-submit {
+      background-color: var(--primary-color);
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+    }
+
+    .btn-submit:hover {
+      background-color: #ff4757;
+      transform: scale(1.02);
+    }
+
+    .btn-cancel {
+      background-color: #f1f1f1;
+      color: #666;
+      border: 1px solid #ddd;
+    }
+
+    .btn-cancel:hover {
+      background-color: #e2e2e2;
+      color: #333;
+      transform: scale(1.02);
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .response-message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: var(--primary-color);
+      font-weight: bold;
+      display: none;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Анимилсан бамбарууш ба цэцэг -->
+    <div class="bear-container">
+      <svg class="bear-svg" viewBox="0 0 200 200">
+        <!-- Чихнүүд -->
+        <circle cx="60" cy="60" r="25" fill="#a0522d" />
+        <circle cx="60" cy="60" r="15" fill="#f4a460" />
+        <circle cx="140" cy="60" r="25" fill="#a0522d" />
+        <circle cx="140" cy="60" r="15" fill="#f4a460" />
+        
+        <!-- Толгойн хэсэг -->
+        <circle cx="100" cy="100" r="55" fill="#a0522d" />
+        
+        <!-- Нүүр ба хамар -->
+        <ellipse cx="100" cy="115" rx="25" ry="18" fill="#f4a460" />
+        <ellipse cx="100" cy="105" rx="8" ry="6" fill="#000" />
+        <path d="M 100 111 Q 95 120 90 115" stroke="#000" stroke-width="2" fill="none" />
+        <path d="M 100 111 Q 105 120 110 115" stroke="#000" stroke-width="2" fill="none" />
+        
+        <!-- Нүднүүд -->
+        <circle cx="80" cy="90" r="6" fill="#000" />
+        <circle cx="82" cy="88" r="2" fill="#fff" />
+        <circle cx="120" cy="90" r="6" fill="#000" />
+        <circle cx="122" cy="88" r="2" fill="#fff" />
+        
+        <!-- Хацар -->
+        <circle cx="70" cy="105" r="7" fill="#ffb6c1" opacity="0.6" />
+        <circle cx="130" cy="105" r="7" fill="#ffb6c1" opacity="0.6" />
+
+        <!-- Гарт барьсан цэцэг (Анимейшнтэй) -->
+        <g class="flower">
+          <path d="M 140 140 Q 145 120 135 100" stroke="#4CAF50" stroke-width="4" fill="none" />
+          <!-- Цэцгийн дэлбээнүүд -->
+          <circle cx="135" cy="95" r="8" fill="#ff4757" />
+          <circle cx="140" cy="100" r="8" fill="#ff4757" />
+          <circle cx="135" cy="105" r="8" fill="#ff4757" />
+          <circle cx="130" cy="100" r="8" fill="#ff4757" />
+          <circle cx="135" cy="100" r="5" fill="#ffa500" />
+        </g>
+        
+        <!-- Гарнууд -->
+        <ellipse cx="65" cy="140" rx="12" ry="20" fill="#a0522d" transform="rotate(30 65 140)" />
+        <ellipse cx="130" cy="140" rx="12" ry="20" fill="#a0522d" transform="rotate(-30 130 140)" />
+      </svg>
+    </div>
+
+    <!-- Асуулт -->
+    <h1>Надтай гадуур явах уу нойрныхоо өрөнд? 🌹</h1>
+    <div class="subtitle">Боломжтой өдөр, цагаа сонгоорой ✨</div>
+
+    <form id="dateForm" action="https://formspree.io/f/xaewegvo" method="POST">
+      <div class="form-group">
+        <label for="dateSelect">Боломжтой өдөр:</label>
+        <input type="date" name="өдөр" id="dateSelect" required>
+      </div>
+
+      <div class="form-group">
+        <label for="timeSelect">Боломжтой цаг:</label>
+        <input type="time" name="цаг" id="timeSelect" required>
+      </div>
+
+      <!-- Болзооны төрөл сонгох хэсэг -->
+      <div class="form-group">
+        <label for="activitySelect">Юу хиймээр байна?</label>
+        <select name="болзооны_төрөл" id="activitySelect" required>
+          <option value="" disabled selected>Сонгоно уу...</option>
+          <option value="Art cafe орж coffee, cake 🎨☕🍰">Art cafe орж coffee, cake 🎨☕🍰</option>
+          <option value="Бильярд тоглох 🎱">Бильярд тоглох 🎱</option>
+          <option value="Гадуур юм уунгаа алхах ☕🚶‍♀️">Гадуур юм уунгаа алхах ☕🚶‍♀️</option>
+        </select>
+      </div>
+
+      <!-- Нэмэлт санал, хүсэлт -->
+      <div class="form-group">
+        <label for="noteInput">Нэмэлт санал, хүсэлт 💭:</label>
+        <textarea name="санал_хүсэлт" id="noteInput" placeholder="Жишээ нь: Өөр очих газар эсвэл хэлэх зүйл байвал бичээрэй..."></textarea>
+      </div>
+
+      <!-- Товчлууруудын хэсэг -->
+      <div class="btn-group">
+        <button type="submit" id="submitBtn" class="btn-submit">Товлох ✨</button>
+        <button type="button" id="rejectBtn" class="btn-cancel">Үгүй ээ, уучлаарай 🥺</button>
+      </div>
+    </form>
+
+    <div class="response-message" id="responseMessage"></div>
+
+  </div>
+
+  <script>
+    const dateInput = document.getElementById('dateSelect');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    const form = document.getElementById('dateForm');
+    const responseMsg = document.getElementById('responseMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const rejectBtn = document.getElementById('rejectBtn');
+
+    /* "Товлох ✨" товчлуур дээр дарах үед (Зөвшөөрсөн) */
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const date = document.getElementById('dateSelect').value;
+      const time = document.getElementById('timeSelect').value;
+      const activity = document.getElementById('activitySelect').value;
+
+      submitBtn.disabled = true;
+      rejectBtn.disabled = true;
+      submitBtn.innerText = "Илгээж байна...";
+
+      const formData = new FormData(form);
+      formData.append('хариулт', 'Зөвшөөрсөн 👍');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          form.style.display = 'none';
+          responseMsg.style.display = 'block';
+          responseMsg.innerHTML = `Баярлалаа! 🥰<br> ${date}-ны ${time} цагт <b>${activity}</b>-р уулзацгаая! ✨`;
+        } else {
+          alert("Алдаа гарлаа. Formspree ID-гаа зөв тохируулсан уу?");
+          submitBtn.disabled = false;
+          rejectBtn.disabled = false;
+          submitBtn.innerText = "Товлох ✨";
+        }
+      } catch (error) {
+        alert("Холболтын алдаа гарлаа. Дахин оролдоно уу.");
+        submitBtn.disabled = false;
+        rejectBtn.disabled = false;
+        submitBtn.innerText = "Товлох ✨";
+      }
+    });
+
+    /* "Үгүй ээ, уучлаарай" товчлуур дээр дарах үед */
+    rejectBtn.addEventListener('click', async function() {
+      submitBtn.disabled = true;
+      rejectBtn.disabled = true;
+      rejectBtn.innerText = "Илгээж байна...";
+
+      const rejectData = new FormData();
+      rejectData.append('хариулт', 'Татгалзсан 🥺');
+      rejectData.append('мэдээлэл', 'Хэрэглэгч "Үгүй ээ, уучлаарай" товчийг дарлаа.');
+
+      try {
+        await fetch(form.action, {
+          method: 'POST',
+          body: rejectData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+      } catch (error) {
+        console.log("Мэдэгдэл илгээхэд алдаа гарлаа:", error);
+      }
+
+      form.style.display = 'none';
+      responseMsg.style.display = 'block';
+      responseMsg.style.color = '#777';
+      responseMsg.innerHTML = `За. 🤗<br>`;
+    });
+  </script>
+
+</body>
+</html>
